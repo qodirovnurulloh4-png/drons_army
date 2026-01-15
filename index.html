@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dron Mission</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+</head>
+<body>
+
+<div id="notification"></div>
+<div id="map"></div>
+
+<div class="panel">
+  <div class="panel-header">
+    <h3>Dron Mission Control</h3>
+    <p>Virtual simulyatsiya</p>
+  </div>
+
+  <div class="panel-body">
+    <label>Dron tanlash</label>
+    <select id="droneSelect">
+      <option value="1">Dron 1</option>
+      <option value="2">Dron 2</option>
+      <option value="3">Dron 3</option>
+      <option value="4">Dron 4</option>
+      <option value="5">Dron 5 (Maxsus)</option>
+      <option value="6">Dron 6 (Maxsus)</option>
+    </select>
+
+    <label>Rejim</label>
+    <select id="modeSelect">
+      <option value="observe">Kuzatuv</option>
+      <option value="attack">Nishonga olish</option>
+    </select>
+
+    <label>Heading: <span id="deg">0</span>°</label>
+    <input type="range" id="heading" min="0" max="360">
+    <button onclick="startHeading()">Heading boshlash</button>
+    <button onclick="stopHeading()">Heading to‘xtatish</button>
+
+    <div class="targets">
+      <button onclick="setTarget(41.27972,69.2125)">Bunyodkor</button>
+      <button onclick="setTarget(41.31108,69.2787)">Navoiy</button>
+      <button onclick="setTarget(41.314,69.275)">Mustaqillik</button>
+      <button onclick="setTarget(39.6548,66.9757)">Registon</button>
+    </div>
+
+    <button class="primary" onclick="startMission()">Missiyani boshlash</button>
+    <button onclick="returnHome()">Ortga qaytish</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="java.js"></script>
+</body>
+</html>
+
+
+
+
+
