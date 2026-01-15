@@ -132,3 +132,54 @@ function notify(text){
   n.style.display = "block";
   setTimeout(()=>n.style.display="none",3000);
 }
+
+// PORTLASH FUNKSIYASI
+function showExplosion(lat, lng){
+  const boom = L.marker([lat, lng], {
+    icon: L.divIcon({
+      className: "explosion",
+      html: `<div class="boom"></div>`,
+      iconSize: [60, 60],
+      iconAnchor: [30, 30]
+    })
+  }).addTo(map);
+
+  // 1 soniyadan keyin olib tashlash
+  setTimeout(() => map.removeLayer(boom), 1000);
+}
+
+// MISSION FUNKSIYASI
+function startMission(){
+  if(!target){ notify("Avval lokatsiya tanlang"); return; }
+  clearInterval(headingInterval);
+  clearInterval(missionInterval);
+
+  const mode = document.getElementById("modeSelect").value;
+  if(mode==="attack" && currentDrone<5){ notify("Bu rejim faqat 5–6 dronlar uchun!"); return; }
+
+  drone.setIcon(droneIcon(currentDrone, mode==="attack"?"attack":"mission"));
+
+  missionInterval = setInterval(()=>{
+    const pos = drone.getLatLng();
+    const dx = target[0]-pos.lat;
+    const dy = target[1]-pos.lng;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    if(dist < 0.0008){
+      clearInterval(missionInterval);
+      drone.setIcon(droneIcon(currentDrone));
+
+      // 5–6 dron attack rejimida portlash
+      if(mode==="attack" && (currentDrone===5 || currentDrone===6)){
+        showExplosion(target[0], target[1]);
+      }
+
+      notify("Missiya muvaffaqiyatli yakunlandi!");
+      return;
+    }
+
+    const step = 0.001;
+    drone.setLatLng([pos.lat + (dx/dist)*step, pos.lng + (dy/dist)*step]);
+    path.addLatLng(drone.getLatLng());
+  },300);
+}

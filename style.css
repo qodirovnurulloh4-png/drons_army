@@ -31,6 +31,22 @@
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
     z-index: 1000;
   }
+  /* PORTLASH ANIMATSIYASI */
+.explosion .boom {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, yellow 0%, orange 40%, red 70%, transparent 100%);
+    animation: explode 1s ease-out forwards;
+    pointer-events: none;
+  }
+  
+  @keyframes explode {
+    0%   { transform: scale(0.2); opacity: 1; }
+    50%  { transform: scale(1.2); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+  }
+  
   
   .panel-header { padding: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
   .panel-header h3 { margin: 0; font-size: 16px; }
